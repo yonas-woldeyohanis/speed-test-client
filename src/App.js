@@ -38,7 +38,7 @@ function App() {
     const data = new Blob([new ArrayBuffer(dataSizeInMB * 1024 * 1024)], { type: 'application/octet-stream' });
     
     const startTime = new Date().getTime();
-    fetch('http://localhost:3001/api/upload', {
+    fetch(`${process.env.REACT_APP_API_URL}/api/upload`, {
         method: 'POST',
         body: data,
     }).then(response => {
@@ -62,7 +62,7 @@ function App() {
     const startTime = new Date().getTime();
     let finalSpeed = 0;
 
-    xhr.open('GET', 'http://localhost:3001/api/download', true);
+    xhr.open('GET', `${process.env.REACT_APP_API_URL}/api/download`, true);
     xhr.responseType = 'blob';
 
     xhr.onprogress = (event) => {
